@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { IDS, path, type Content } from '../data/site';
+interface Props { c: Content }
+const { c } = Astro.props;
+const links = IDS.map((id, i) => [`#${id}`, c.t.nav[i]]);
+const other = c.lang === 'pl' ? 'en' : 'pl';
+---
+<header class="hdr" id="hdr">
+  <a href="#top" class="hdr__logo" aria-label={c.t.home}><Logo /></a>
+  <nav class="hdr__nav lbl" aria-label={c.lang === 'pl' ? 'Główna' : 'Main'}>
+    {links.map(([href, label]) => <a href={href}>{label}</a>)}
+  </nav>
+  <div class="hdr__right">
+    <div class="lang lbl" aria-label={c.lang === 'pl' ? 'Język' : 'Language'}>
+      <a href={path('pl')} hreflang="pl" lang="pl" aria-current={c.lang === 'pl' ? 'true' : undefined}>PL</a>
+      <span aria-hidden="true">/</span>
+      <a href={path('en')} hreflang="en" lang="en" aria-current={c.lang === 'en' ? 'true' : undefined}>EN</a>
+    </div>
+    <button class="hdr__burger lbl" id="menu-btn" aria-expanded="false" aria-controls="menu">
+      <span class="hdr__burger-open">{c.t.menu}</span><span class="hdr__burger-close">{c.t.close}</span>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label={c.t.menu}>
+    <ol>
+      {links.map(([href, label], i) => (
+        <li style={`--i:${i}`}><a href={href}><span class="lbl">0{i + 1}</span>{label}</a></li>
+      ))}
+    </ol>
+  </nav>
+  <p class="menu__foot lbl"><a href={path(other)} hreflang={other}>{other === 'en' ? 'English version' : 'Wersja polska'}</a></p>
+</div>

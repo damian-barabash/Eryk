@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoSymbol from '../components/LogoSymbol.astro';
+import Logo from '../components/Logo.astro';
+---
+<Base title="404 — Eryk Ploplis" noindex>
+  <LogoSymbol />
+  <main class="nf">
+    <Logo class="nf__logo" />
+    <p class="lbl">404 — tej strony nie ma · page not found</p>
+    <div class="nf__links">
+      <a class="pill" href="/">Strona główna</a>
+      <a class="pill" href="/en/">Home</a>
+    </div>
+  </main>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 2rem; text-align: center; padding: 2rem; }
+  .nf__logo { width: min(80vw, 420px); }
+  .nf__links { display: flex; gap: 12px; }
+</style>

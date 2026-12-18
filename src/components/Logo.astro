@@ -1,0 +1,9 @@
+---
+import logo from '../data/logo.json';
+interface Props { class?: string; label?: string }
+const { class: cls = '', label = 'Eryk Ploplis' } = Astro.props;
+const [, , w, h] = logo.viewBox.split(' ').map(Number);
+---
+<svg class={`logo ${cls}`} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} fill="currentColor">
+  <use href="#ep-logo" />
+</svg>

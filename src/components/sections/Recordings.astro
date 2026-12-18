@@ -1,0 +1,17 @@
+---
+import Player from '../../islands/Player';
+import { poster } from '../../data/posters';
+import type { Content } from '../../data/site';
+interface Props { c: Content }
+const { c } = Astro.props;
+const items = await Promise.all(c.videos.map(async (v) => ({ ...v, img: await poster(v.poster) })));
+---
+<section class="rec section" id="nagrania" aria-labelledby="rec-title">
+  <p class="side-label lbl" aria-hidden="true">{c.t.rec.kicker}</p>
+  <header class="sec-head">
+    <p class="kicker lbl" data-in>{c.t.rec.kicker}</p>
+    <h2 class="display" id="rec-title" data-in>{c.t.rec.h} <em class="script">{c.t.rec.s}</em></h2>
+    <p class="sec-note" data-in>{c.t.rec.note}</p>
+  </header>
+  <Player client:idle items={items} variant="list" t={c.t.player} lang={c.lang} />
+</section>

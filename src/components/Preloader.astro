@@ -1,0 +1,55 @@
+---
+// Podpis: maska z „pociągnięć pióra” (szkielet liter, scripts/signature.py) odsłania wypełnione glify.
+import logo from '../data/logo.json';
+import sig from '../data/signature.json';
+interface Props { sub: string }
+const { sub } = Astro.props;
+const DRAW = 2.3; // s — całe pisanie
+const total = sig.strokes.reduce((a, s) => a + s.len, 0);
+let acc = 0;
+const [vx, vy, vw, vh] = logo.viewBox.split(' ').map(Number);
+const strokes = sig.strokes.map((s) => {
+  const delay = 0.25 + (acc / total) * DRAW;
+  const dur = Math.max(0.04, (s.len / total) * DRAW);
+  acc += s.len;
+  return { d: s.d, L: Math.ceil(s.len + 2), delay: delay.toFixed(3), dur: dur.toFixed(3) };
+});
+---
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre__inner">
+    <svg class="pre__logo" viewBox={logo.viewBox}>
+      <defs>
+        <mask id="sig-mask" maskUnits="userSpaceOnUse" x={vx - 20} y={vy - 20} width={vw + 40} height={vh + 40}>
+          {strokes.map((s) => (
+            <path d={s.d} fill="none" stroke="#fff" stroke-width={sig.width} stroke-linecap="round" stroke-linejoin="round"
+              style={`stroke-dasharray:${s.L} ${s.L};stroke-dashoffset:${s.L};--L:${s.L};animation-delay:${s.delay}s;animation-duration:${s.dur}s`} />
+          ))}
+        </mask>
+      </defs>
+      <g mask="url(#sig-mask)">
+        {logo.glyphs.map((d) => <path d={d} />)}
+      </g>
+    </svg>
+    <p class="pre__sub lbl">{sub}</p>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var d = document.documentElement, pre = document.getElementById('pre');
+    function done() {
+      d.classList.add('is-ready');
+      try { sessionStorage.setItem('ep-intro', '1'); } catch (e) {}
+    }
+    if (d.classList.contains('no-intro')) { done(); return; }
+    pre.classList.add('is-writing');
+    var t1 = setTimeout(function () { pre.classList.add('is-filled'); }, 2500);
+    var t2 = setTimeout(leave, 3300);
+    function leave() {
+      clearTimeout(t1); clearTimeout(t2);
+      pre.classList.add('is-filled', 'is-leaving');
+      done();
+      setTimeout(function () { pre.style.display = 'none'; }, 1100);
+    }
+    pre.addEventListener('click', leave);
+  })();
+</script>

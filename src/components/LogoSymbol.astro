@@ -1,0 +1,8 @@
+---
+import logo from '../data/logo.json';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ep-logo" viewBox={logo.viewBox}>
+    {logo.glyphs.map((d) => <path d={d} />)}
+  </symbol>
+</svg>

@@ -1,0 +1,40 @@
+---
+import { Picture } from 'astro:assets';
+import stage from '../../assets/photos/stage.jpg';
+import portrait from '../../assets/photos/portrait.jpg';
+import type { Content } from '../../data/site';
+interface Props { c: Content }
+const { c } = Astro.props;
+const t = c.t.stg;
+---
+<section class="stg section" id="sceny" aria-labelledby="stg-title">
+  <p class="side-label lbl" aria-hidden="true">{t.kicker}</p>
+  <div class="stg__grid">
+    <div class="stg__pics">
+      <figure class="stg__wide" data-in="img">
+        <Picture src={stage} formats={['avif']} widths={[480, 854]} sizes="(min-width: 900px) 46vw, 100vw" alt={t.altStage} loading="lazy" />
+      </figure>
+      <figure class="stg__portrait" data-in="img" data-depth="-0.06">
+        <Picture src={portrait} formats={['avif']} widths={[320, 600]} sizes="(min-width: 900px) 22vw, 58vw" alt={t.altPortrait} loading="lazy" />
+      </figure>
+    </div>
+    <div class="stg__text">
+      <p class="kicker lbl" data-in>{t.kicker}</p>
+      <h2 class="display" id="stg-title" data-in>{t.h} <em class="script">{t.s}</em></h2>
+      <ol class="rows">
+        {c.stages.map((s, i) => (
+          <li class="row" data-in>
+            <span class="row__n lbl">0{i + 1}</span>
+            <span class="row__main">{s.name}</span>
+            <span class="row__side lbl">{s.city}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="abroad" data-in>
+        <p class="lbl abroad__label">{t.abroad}</p>
+        <ul class="abroad__list">{c.abroad.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <p class="edu" data-in><span class="lbl">{t.edu}</span>{t.eduText}</p>
+    </div>
+  </div>
+</section>

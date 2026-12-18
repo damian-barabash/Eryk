@@ -1,0 +1,36 @@
+---
+import Logo from '../Logo.astro';
+import { CONTACT, type Content } from '../../data/site';
+interface Props { c: Content }
+const { c } = Astro.props;
+const t = c.t.ctc;
+const links = [
+  CONTACT.youtube && { href: CONTACT.youtube, label: 'YouTube' },
+  CONTACT.instagram && { href: CONTACT.instagram, label: 'Instagram' },
+  CONTACT.facebook && { href: CONTACT.facebook, label: 'Facebook' },
+].filter(Boolean) as { href: string; label: string }[];
+const year = new Date().getFullYear();
+---
+<section class="ctc" id="kontakt" aria-labelledby="ctc-title">
+  <div class="ctc__seal" data-in>
+    <svg class="ctc__ring" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
+      <text><textPath href="#ring" textLength="512" lengthAdjust="spacing">{t.ring}</textPath></text>
+    </svg>
+    <Logo class="ctc__logo" />
+  </div>
+  <span class="vline" data-in="line" aria-hidden="true"></span>
+  <p class="kicker lbl" data-in>{t.kicker}</p>
+  <h2 class="display ctc__title" id="ctc-title" data-in>{t.h} <em class="script">{t.s}</em></h2>
+  {CONTACT.email
+    ? <a class="ctc__mail" href={`mailto:${CONTACT.email}`} data-in>{CONTACT.email}</a>
+    : <p class="ctc__mail ctc__mail--soon" data-in>{t.text}</p>}
+  <ul class="ctc__links lbl" data-in>
+    {links.map((l) => <li><a class="pill" href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+  </ul>
+  <p class="giant" aria-hidden="true">PLOPLIS</p>
+  <footer class="foot lbl">
+    <span>© {year} Eryk Ploplis</span>
+    <a href="#top">{t.top}</a>
+  </footer>
+</section>
