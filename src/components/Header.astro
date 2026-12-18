@@ -1,17 +1,27 @@
 ---
 import Logo from './Logo.astro';
 import { IDS, path, type Content } from '../data/site';
+import { AMBIENT } from '../data/eiric';
 interface Props { c: Content }
 const { c } = Astro.props;
 const links = IDS.map((id, i) => [`#${id}`, c.t.nav[i]]);
 const other = c.lang === 'pl' ? 'en' : 'pl';
 ---
 <header class="hdr" id="hdr">
-  <a href="#top" class="hdr__logo" aria-label={c.t.home}><Logo /></a>
+  <a href="#top" class="hdr__brand" aria-label={c.t.home}>
+    <span class="hdr__logo"><Logo /></span>
+    <span class="hdr__alias" aria-hidden="true"><span class="hdr__slash">/</span>Eiric</span>
+  </a>
   <nav class="hdr__nav lbl" aria-label={c.lang === 'pl' ? 'Główna' : 'Main'}>
     {links.map(([href, label]) => <a href={href}>{label}</a>)}
   </nav>
   <div class="hdr__right">
+    <button class="snd lbl" id="snd" type="button" aria-pressed="false" title={c.t.snd.on}
+      data-on={c.t.snd.on} data-off={c.t.snd.off} data-tracks={JSON.stringify(AMBIENT)}>
+      <span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="snd__txt"><span class="snd__k">Eiric</span> <span class="snd__t">{AMBIENT[0].title}</span></span>
+      <span class="sr">{c.t.snd.label}</span>
+    </button>
     <div class="lang lbl" aria-label={c.lang === 'pl' ? 'Język' : 'Language'}>
       <a href={path('pl')} hreflang="pl" lang="pl" aria-current={c.lang === 'pl' ? 'true' : undefined}>PL</a>
       <span aria-hidden="true">/</span>

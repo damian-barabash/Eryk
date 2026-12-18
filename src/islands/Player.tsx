@@ -75,7 +75,9 @@ export default function Player({ items, variant, t, lang }: Props) {
 
   useEffect(() => {
     players.add(self.current);
-    return () => { players.delete(self.current); clearInterval(tick.current); yt.current?.destroy?.(); };
+    const onBg = () => self.current.pause();
+    addEventListener('ep:bg-play', onBg);
+    return () => { removeEventListener('ep:bg-play', onBg); players.delete(self.current); clearInterval(tick.current); yt.current?.destroy?.(); };
   }, []);
 
   const startTick = () => {
@@ -117,6 +119,7 @@ export default function Player({ items, variant, t, lang }: Props) {
           if (e.data === S.PLAYING) {
             setPlaying(true); setLoading(false);
             players.forEach((p) => p !== self.current && p.pause());
+            dispatchEvent(new CustomEvent('ep:media-play'));
           } else if (e.data === S.PAUSED || e.data === S.CUED) {
             setPlaying(false); setLoading(false);
           } else if (e.data === S.BUFFERING) {

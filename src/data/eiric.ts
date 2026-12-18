@@ -30,3 +30,11 @@ export const TOP_TRACKS = [
   { title: 'gate', album: 'SONORA', duration: 187, href: track('1Fjh0OsW6iiZnfvmc5L6wJ') },
   { title: 'Ambient', album: 'FUTURA', duration: 166, href: track('67qQOP4Ztlt285CgHmaeGQ') },
 ];
+
+/* Muzyka w tle na stronie głównej: 30-sekundowe podglądy (iTunes preview, przekodowane do AAC 128k) w public/audio */
+export const AMBIENT = [
+  { title: 'Sink!', src: '/audio/sink.m4a' },
+  { title: 'SP!T', src: '/audio/spit.m4a' },
+  { title: 'glue', src: '/audio/glue.m4a' },
+  { title: 'Kulture', src: '/audio/kulture.m4a' },
+];
