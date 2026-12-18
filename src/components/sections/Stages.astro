@@ -1,7 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import stage from '../../assets/photos/stage.jpg';
-import portrait from '../../assets/photos/portrait.jpg';
+import photo from '../../assets/photos/hero.jpg';
 import type { Content } from '../../data/site';
 interface Props { c: Content }
 const { c } = Astro.props;
@@ -12,15 +11,12 @@ const t = c.t.stg;
   <div class="stg__grid">
     <div class="stg__pics">
       <figure class="stg__wide" data-in="img">
-        <Picture src={stage} formats={['avif']} widths={[480, 854]} sizes="(min-width: 900px) 46vw, 100vw" alt={t.altStage} loading="lazy" />
-      </figure>
-      <figure class="stg__portrait" data-in="img" data-depth="-0.06">
-        <Picture src={portrait} formats={['avif']} widths={[320, 600]} sizes="(min-width: 900px) 22vw, 58vw" alt={t.altPortrait} loading="lazy" />
+        <Picture src={photo} formats={['avif']} widths={[640, 960, 1440]} sizes="(min-width: 900px) 48vw, 100vw" alt={t.alt} loading="lazy" />
       </figure>
     </div>
     <div class="stg__text">
       <p class="kicker lbl" data-in>{t.kicker}</p>
-      <h2 class="display" id="stg-title" data-in>{t.h} <em class="script">{t.s}</em></h2>
+      <h2 class="display" id="stg-title" data-in>{t.h} <em class="accent">{t.s}</em></h2>
       <ol class="rows">
         {c.stages.map((s, i) => (
           <li class="row" data-in>

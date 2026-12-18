@@ -1,37 +1,40 @@
 ---
-import { getImage } from 'astro:assets';
-import hero from '../../assets/photos/hero.jpg';
+import { Picture } from 'astro:assets';
+import stage from '../../assets/photos/hero-stage.jpg';
+import portrait from '../../assets/photos/hero-portrait.jpg';
 import type { Content } from '../../data/site';
 interface Props { c: Content }
 const { c } = Astro.props;
-const avif = await getImage({ src: hero, widths: [640, 960, 1440, 1920], format: 'avif', quality: 62 });
-const jpg = await getImage({ src: hero, width: 1440, format: 'jpg', quality: 78 });
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <figure class="hero__photo">
-    <picture>
-      <source type="image/avif" srcset={avif.srcSet.attribute} sizes="100vw" />
-      <img src={jpg.src} alt={c.t.heroAlt} width="1920" height="1080" fetchpriority="high" decoding="async" />
-    </picture>
-  </figure>
-
   <div class="hero__in">
     <div class="hero__meta lbl" data-in>
       <span>{c.t.meta[0]}</span>
       <span>{c.t.meta[1]}</span>
     </div>
-    <div class="hero__bottom">
-      <h1 class="hero__title" id="hero-title">
-        <span class="hero__first script" aria-hidden="true">Eryk</span>
-        <span class="hero__last" aria-hidden="true">Ploplis</span>
-        <span class="sr">Eryk Ploplis — {c.t.role.toLowerCase()}</span>
-      </h1>
-      <div class="hero__copy">
-        <p class="hero__lead" data-in>{c.t.lead}</p>
-        <div class="hero__cta" data-in>
-          <a class="pill pill--solid" href="#nagrania">{c.t.ctaListen}</a>
-          <a class="pill" href="#kontakt">{c.t.ctaContact}</a>
-        </div>
+
+    <h1 class="hero__title" id="hero-title">
+      <span aria-hidden="true">Eryk</span>
+      <span aria-hidden="true">Ploplis</span>
+      <span class="sr">Eryk Ploplis — {c.t.role.toLowerCase()}</span>
+    </h1>
+
+    <div class="hero__pics">
+      <figure class="hero__stage">
+        <Picture src={stage} formats={['avif']} widths={[640, 960, 1280, 1600, 2400]} sizes="(min-width: 900px) 46vw, 92vw"
+          alt={c.t.heroAlt[0]} loading="eager" fetchpriority="high" quality={70} />
+      </figure>
+      <figure class="hero__portrait" data-depth="-0.05">
+        <Picture src={portrait} formats={['avif']} widths={[360, 560, 800, 1200]} sizes="(min-width: 900px) 21vw, 50vw"
+          alt={c.t.heroAlt[1]} loading="eager" quality={72} />
+      </figure>
+    </div>
+
+    <div class="hero__copy">
+      <p class="hero__lead" data-in>{c.t.lead}</p>
+      <div class="hero__cta" data-in>
+        <a class="pill pill--solid" href="#nagrania">{c.t.ctaListen}</a>
+        <a class="pill" href="#kontakt">{c.t.ctaContact}</a>
       </div>
     </div>
   </div>

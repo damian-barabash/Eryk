@@ -1,14 +1,18 @@
 ---
+import { siYoutube, siSpotify, siTidal, siInstagram, siFacebook } from 'simple-icons';
 import Logo from '../Logo.astro';
 import { CONTACT, type Content } from '../../data/site';
 interface Props { c: Content }
 const { c } = Astro.props;
 const t = c.t.ctc;
-const links = [
-  CONTACT.youtube && { href: CONTACT.youtube, label: 'YouTube' },
-  CONTACT.instagram && { href: CONTACT.instagram, label: 'Instagram' },
-  CONTACT.facebook && { href: CONTACT.facebook, label: 'Facebook' },
-].filter(Boolean) as { href: string; label: string }[];
+const socials = [
+  { href: CONTACT.youtube, label: 'YouTube', icon: siYoutube },
+  { href: CONTACT.spotify, label: 'Spotify — EIRIC', icon: siSpotify },
+  { href: CONTACT.tidal, label: 'TIDAL — EIRIC', icon: siTidal },
+  { href: CONTACT.instagram, label: 'Instagram', icon: siInstagram },
+  { href: CONTACT.facebook, label: 'Facebook', icon: siFacebook },
+].filter((s) => s.href);
+const tel = CONTACT.phone.replace(/\s/g, '');
 const year = new Date().getFullYear();
 ---
 <section class="ctc" id="kontakt" aria-labelledby="ctc-title">
@@ -21,13 +25,32 @@ const year = new Date().getFullYear();
   </div>
   <span class="vline" data-in="line" aria-hidden="true"></span>
   <p class="kicker lbl" data-in>{t.kicker}</p>
-  <h2 class="display ctc__title" id="ctc-title" data-in>{t.h} <em class="script">{t.s}</em></h2>
-  {CONTACT.email
-    ? <a class="ctc__mail" href={`mailto:${CONTACT.email}`} data-in>{CONTACT.email}</a>
-    : <p class="ctc__mail ctc__mail--soon" data-in>{t.text}</p>}
-  <ul class="ctc__links lbl" data-in>
-    {links.map((l) => <li><a class="pill" href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
-  </ul>
+  <h2 class="display ctc__title" id="ctc-title" data-in>{t.h} <em class="accent">{t.s}</em></h2>
+  <p class="ctc__text" data-in>{t.text}</p>
+  <dl class="ctc__list" data-in>
+    <div>
+      <dt class="lbl">{t.mail}</dt>
+      <dd><a class="ctc__mail" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+    </div>
+    <div>
+      <dt class="lbl">{t.tel}</dt>
+      <dd><a class="ctc__mail" href={`tel:${tel}`}>{CONTACT.phone}</a></dd>
+    </div>
+  </dl>
+  {socials.length > 0 && (
+    <div class="ctc__soc" data-in>
+      <p class="lbl ctc__soc-label">{t.listen}</p>
+      <ul>
+        {socials.map((s) => (
+          <li>
+            <a class="soc" href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon.path} /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
   <p class="giant" aria-hidden="true">PLOPLIS</p>
   <footer class="foot lbl">
     <span>© {year} Eryk Ploplis</span>

@@ -4,7 +4,6 @@ import '@fontsource/cormorant-garamond/latin-ext-500.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource/cormorant-garamond/latin-ext-500-italic.css';
 import '@fontsource-variable/jost/wght.css';
-import '@fontsource/pinyon-script/latin-400.css';
 import serif500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
 import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 import '../styles/global.css';
@@ -31,7 +30,9 @@ if (c) {
     award: c.awards.map((a) => `${a.prize} — ${a.event}${a.place ? ', ' + a.place : ''}`),
     knowsAbout: lang === 'pl' ? ['fortepian', 'muzyka klasyczna', 'muzyka elektroniczna', 'kompozycja'] : ['piano', 'classical music', 'electronic music', 'composition'],
     performerIn: c.stages.map((s) => ({ '@type': 'Place', name: `${s.name}, ${s.city}` })),
-    sameAs: [CONTACT.youtube, CONTACT.instagram, CONTACT.facebook].filter(Boolean),
+    email: 'mailto:' + CONTACT.email,
+    telephone: CONTACT.phone.replace(/\s/g, ''),
+    sameAs: [CONTACT.youtube, CONTACT.spotify, CONTACT.tidal, CONTACT.instagram, CONTACT.facebook].filter(Boolean),
   };
   const video = (v: Content['videos'][number]) => ({
     '@type': 'VideoObject',
