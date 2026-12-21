@@ -13,7 +13,6 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 ---
 <div class="eir" aria-labelledby="eir-title">
   <header class="eir__head">
-    <p class="kicker lbl" data-in>{t.kicker}</p>
     <h3 class="eir__title" id="eir-title" data-in>{t.h} <em class="accent">{t.s}</em></h3>
     <p class="sec-note eir__note" data-in>{t.note}</p>
     <a class="pill eir__open" href={EIRIC_ARTIST} target="_blank" rel="noopener" data-in><svg class="eir__sp" viewBox="0 0 24 24" aria-hidden="true"><path d={siSpotify.path} /></svg>{t.open} ↗</a>

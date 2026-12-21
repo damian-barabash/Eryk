@@ -1,4 +1,5 @@
 import { sound } from './sound';
+import { gallery } from './gallery';
 // Lekki ruch strony: odsłanianie przy przewijaniu, paralaksa, nagłówek, menu mobilne.
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,4 +91,5 @@ function menu() {
 header();
 menu();
 sound();
+gallery(reduce);
 whenReady(() => setTimeout(() => { reveal(); parallax(); }, root.classList.contains('no-intro') ? 0 : 450));

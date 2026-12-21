@@ -1,0 +1,15 @@
+---
+import Eiric from './Eiric.astro';
+import type { Content } from '../../data/site';
+interface Props { c: Content }
+const { c } = Astro.props;
+const t = c.t.wrk;
+---
+<section class="wrk section" id="tworczosc" aria-labelledby="wrk-title">
+  <p class="side-label side-label--r lbl" aria-hidden="true">{t.kicker}</p>
+  <header class="sec-head">
+    <p class="kicker lbl" data-in>{t.kicker}</p>
+    <h2 class="display" id="wrk-title" data-in>{t.h} <em class="accent">{t.s}</em></h2>
+  </header>
+  <Eiric c={c} />
+</section>

@@ -19,6 +19,9 @@ Node **22.22+** (Astro przypięte do 7.4.1 — nowsze 7.4.x/7.5 wymagają Node �
 | Co | Plik |
 |---|---|
 | Wszystkie teksty PL + EN, nagrania, nagrody, kontakt | `src/data/site.ts` (`content(lang)`) |
+| Życiorys PL + EN, rekomendacje i opinie (`OPINIONS`) | `src/data/bio.ts` |
+| Zdjęcia galerii | `src/assets/gallery/` + lista `GALLERY` w `site.ts` (B/W: `scripts/gallery.py`) |
+| Muzyka w tle (SP!T 0:23–1:25, pętla) | `public/audio/spit.m4a`, `AMBIENT` w `src/data/eiric.ts` |
 | Strony: PL `/`, EN `/en/` | `src/pages/`, wspólny układ `src/components/Page.astro` |
 | Sekcje strony | `src/components/sections/*.astro` |
 | Własny odtwarzacz YouTube (lista, pasek, przewijanie) | `src/islands/Player.tsx` |

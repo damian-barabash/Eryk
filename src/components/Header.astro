@@ -13,7 +13,7 @@ const other = c.lang === 'pl' ? 'en' : 'pl';
     <span class="hdr__alias" aria-hidden="true"><span class="hdr__slash">/</span>Eiric</span>
   </a>
   <nav class="hdr__nav lbl" aria-label={c.lang === 'pl' ? 'Główna' : 'Main'}>
-    {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    {links.map(([href, label]) => <a href={href} class:list={[{ 'is-cta': href === '#kontakt' }]}>{label}</a>)}
   </nav>
   <div class="hdr__right">
     <button class="snd lbl" id="snd" type="button" aria-pressed="false" title={c.t.snd.on}

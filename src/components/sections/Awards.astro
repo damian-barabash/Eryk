@@ -6,7 +6,8 @@ interface Props { c: Content }
 const { c } = Astro.props;
 const t = c.t.awd;
 ---
-<section class="awd section" id="wyroznienia" aria-labelledby="awd-title">
+<section class="awd section" id="nagrody" aria-labelledby="awd-title">
+  <p class="side-label lbl" aria-hidden="true">{t.kicker}</p>
   <div class="awd__in">
     <span class="awd__cm awd__cm--tl" aria-hidden="true"></span>
     <span class="awd__cm awd__cm--tr" aria-hidden="true"></span>

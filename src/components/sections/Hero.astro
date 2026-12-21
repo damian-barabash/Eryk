@@ -8,11 +8,6 @@ const { c } = Astro.props;
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero__in">
-    <div class="hero__meta lbl" data-in>
-      <span>{c.t.meta[0]}</span>
-      <span>{c.t.meta[1]}</span>
-    </div>
-
     <h1 class="hero__title" id="hero-title">
       <span aria-hidden="true">Eryk</span>
       <span aria-hidden="true">Ploplis</span>
@@ -31,9 +26,10 @@ const { c } = Astro.props;
     </div>
 
     <div class="hero__copy">
+      <p class="hero__role" data-in>{c.t.leadRole}</p>
       <p class="hero__lead" data-in>{c.t.lead}</p>
       <div class="hero__cta" data-in>
-        <a class="pill pill--solid" href="#nagrania">{c.t.ctaListen}</a>
+        <a class="pill pill--solid" href="#koncerty">{c.t.ctaListen}</a>
         <a class="pill" href="#kontakt">{c.t.ctaContact}</a>
       </div>
     </div>

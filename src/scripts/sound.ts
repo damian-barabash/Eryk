@@ -14,6 +14,7 @@ export function sound() {
   const label = btn.querySelector('.snd__t');
   const audio = new Audio();
   audio.preload = 'none';
+  audio.loop = tracks.length === 1;
   let i = 0, fade = 0, armed = false;
 
   const load = (n: number) => {

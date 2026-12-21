@@ -31,10 +31,8 @@ export const TOP_TRACKS = [
   { title: 'Ambient', album: 'FUTURA', duration: 166, href: track('67qQOP4Ztlt285CgHmaeGQ') },
 ];
 
-/* Muzyka w tle na stronie głównej: 30-sekundowe podglądy (iTunes preview, przekodowane do AAC 128k) w public/audio */
+/* Muzyka w tle: SP!T, fragment 0:23–1:25 w pętli (prośba klientki, 2026-12-21).
+   Koniec pliku przechodzi w materiał sprzed 0:23, więc szew pętli jest ciągły. */
 export const AMBIENT = [
-  { title: 'Sink!', src: '/audio/sink.m4a' },
   { title: 'SP!T', src: '/audio/spit.m4a' },
-  { title: 'glue', src: '/audio/glue.m4a' },
-  { title: 'Kulture', src: '/audio/kulture.m4a' },
 ];
