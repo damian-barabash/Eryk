@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import Preview from '../../admin/Preview';
+---
+<Base title="Podgląd" noindex><Preview client:only="react" /></Base>
+<script is:inline>document.documentElement.classList.remove('js');</script>

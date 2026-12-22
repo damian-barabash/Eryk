@@ -1,7 +1,7 @@
 # Eryk Ploplis — strona pianisty
 
-Jednostronicowe portfolio: **Astro 7.4 + React 19** (wyspa odtwarzacza), statyczny HTML pod SEO, ciemny motyw.
-Adres roboczy: **https://eryk.barabashflow.pl**
+Portfolio: **Astro 7.4 + React 19** + Supabase (panel), statyczny HTML pod SEO, ciemny motyw.
+Adres: **https://erykploplis.com**
 
 ## Uruchomienie
 
@@ -14,28 +14,25 @@ npm run preview
 
 Node **22.22+** (Astro przypięte do 7.4.1 — nowsze 7.4.x/7.5 wymagają Node ≥ 22.23.4).
 
-## Gdzie co jest
+## Skąd bierze się treść
+
+Teksty, zdjęcia, filmy i ustawienia są w panelu **https://erykploplis.com/admin/** (Supabase, projekt `eryk-ploplis-cms`).
+Szkic → „Opublikuj” → nowa wersja → GitHub Actions buduje statyczne HTML. Goście strony nie łączą się z bazą.
+`npm run dev` i `npm run build` najpierw pobierają opublikowaną treść (`tools/fetch-content.mjs` → `src/content/site.json`, `public/m/`).
 
 | Co | Plik |
 |---|---|
-| Wszystkie teksty PL + EN, nagrania, nagrody, kontakt | `src/data/site.ts` (`content(lang)`) |
-| Życiorys PL + EN, rekomendacje i opinie (`OPINIONS`) | `src/data/bio.ts` |
-| Zdjęcia galerii | `src/assets/gallery/` + lista `GALLERY` w `site.ts` (B/W: `scripts/gallery.py`) |
-| Muzyka w tle (SP!T 0:23–1:25, pętla) | `public/audio/spit.m4a`, `AMBIENT` w `src/data/eiric.ts` |
-| Strony: PL `/`, EN `/en/` | `src/pages/`, wspólny układ `src/components/Page.astro` |
-| Sekcje strony | `src/components/sections/*.astro` |
-| Własny odtwarzacz YouTube (lista, pasek, przewijanie) | `src/islands/Player.tsx` |
-| Preloader — podpis pisany piórem | `src/components/Preloader.astro` + `src/data/signature.json` (`scripts/signature.py`) |
-| Style | `src/styles/global.css` |
-| Animacje przy przewijaniu, menu | `src/scripts/site.ts` |
-| SEO: meta, OG, JSON-LD (Person + VideoObject) | `src/layouts/Base.astro` |
+| Typy treści | `src/content/types.ts` |
+| Komponenty strony (te same w podglądzie panelu) | `src/site/` |
+| Panel: ekrany, edytor, konwersja plików, zapis | `src/admin/` |
+| Baza, uprawnienia, funkcje `users` i `publish` | `supabase/` |
+| Strony PL `/`, EN `/en/`, podstrony | `src/pages/`, układ `src/components/Page.astro` |
+| Odtwarzacz (YouTube i MP4) | `src/site/Player.tsx`, uruchamia go `src/scripts/players.ts` |
+| SEO: meta, OG, JSON-LD | `src/layouts/Base.astro` |
+| Style strony / panelu | `src/styles/global.css` / `src/admin/admin.css` |
+| Instrukcja PDF dla klienta | `public/admin/instrukcja.pdf`, generator `tools/instrukcja.mjs` |
 
-### Zmiana kontaktu
-`src/data/site.ts` → `CONTACT` (e-mail, Instagram, Facebook). Puste pole = element się nie pokazuje.
-
-### Nowe nagranie
-Dodaj wpis do `VIDEOS` (id z YouTube, kompozytor, utwór, czas w sekundach, data publikacji, `poster`).
-Kadr na okładkę: `scripts/grade.py` (kadrowanie + jednolity grading B/W) → `src/assets/photos/<klucz>.jpg`.
+Zdjęcia, filmy i dźwięk są zmniejszane w przeglądarce, przed wysłaniem (`src/admin/convert.ts`). Limity: 1 GB łącznie, 50 MB na plik.
 
 ### Logo i grafiki
 - `npm run logo` — ścieżki SVG podpisu „Eryk Ploplis” (Pinyon Script, OFL) → `src/data/logo.json` + `public/favicon.svg`
@@ -44,7 +41,8 @@ Kadr na okładkę: `scripts/grade.py` (kadrowanie + jednolity grading B/W) → `
 
 ## Deploy (GitHub Pages)
 
-Push do `main` → `.github/workflows/deploy.yml` buduje i publikuje `dist/`.
-Jednorazowo:
-1. Settings → Pages → Source: **GitHub Actions**; Custom domain: `eryk.barabashflow.pl`, Enforce HTTPS.
-2. DNS barabashflow.pl: `CNAME eryk → damian-barabash.github.io`.
+- `deploy.yml`: push do `main` albo publikacja w panelu.
+- `sync.yml`: co 15 minut porównuje wersję w panelu z `version.json` na stronie i w razie różnicy uruchamia deploy.
+- Szybsza publikacja (2–3 min): token GitHub (fine-grained, tylko to repozytorium, Actions: write) jako sekret `GH_DISPATCH_TOKEN` w funkcjach Supabase.
+
+Settings → Pages → Source: **GitHub Actions**, Custom domain: `erykploplis.com`, Enforce HTTPS.

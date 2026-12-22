@@ -1,0 +1,31 @@
+name: Sync content
+
+# Co kwadrans porównuje wersję treści w panelu z wersją na stronie i w razie różnicy uruchamia deploy.
+# Przy okazji: nie pozwala uśpić bazy (darmowy plan Supabase, 7 dni bez ruchu) i odświeża własny
+# harmonogram (GitHub wyłącza go po 60 dniach bez commitów).
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      API: https://pnpkufohslqjlmqobuld.supabase.co/rest/v1/rpc/published_id
+      KEY: sb_publishable___qyP2hTXoWtt8SqlnwQ9Q_AGcZOa6I
+    steps:
+      - run: |
+          gh api -X PUT "repos/$GH_REPO/actions/workflows/sync.yml/enable" || true
+          want=$(curl -sf --retry 3 -X POST "$API" -H "apikey: $KEY" -H 'Content-Type: application/json' -d '{}')
+          have=$(curl -sf --retry 3 "https://erykploplis.com/version.json?t=$(date +%s)" | jq -r .id || echo brak)
+          echo "panel: $want, strona: $have"
+          if [ "$want" != "$have" ]; then
+            busy=$(gh run list --workflow deploy.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
+            if [ "$busy" = "0" ]; then gh workflow run deploy.yml --ref main; fi
+          fi

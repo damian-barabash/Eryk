@@ -1,0 +1,11 @@
+/* tylko w podglądzie edytora */
+[data-e] { cursor: pointer; }
+main > [data-e], .ctc[data-e] { outline: 0 solid transparent; }
+[data-e]:hover { outline: 1px dashed rgba(122, 170, 255, 0.55); outline-offset: 4px; }
+main > [data-e]:hover, .ctc[data-e]:hover { outline-offset: -2px; }
+.is-sel, main > .is-sel { outline: 2px solid #7aaaff !important; outline-offset: -2px; }
+[contenteditable] { outline: 2px solid #7aaaff !important; outline-offset: 5px; cursor: text; white-space: pre-wrap; }
+.ph { display: grid; place-items: center; min-height: 180px; padding: 20px; border: 1px dashed var(--ink-3); color: var(--ink-2); text-align: center; }
+.eir__cover .ph { min-height: 100%; font-size: 13px; }
+.ctc__ring { animation: none; }
+.hdr { background: rgba(10, 10, 10, 0.94); border-color: var(--line); }

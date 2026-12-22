@@ -3,58 +3,71 @@ import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-ext-500.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource/cormorant-garamond/latin-ext-500-italic.css';
+import '@fontsource/cormorant-garamond/latin-700-italic.css';
+import '@fontsource/cormorant-garamond/latin-ext-700-italic.css';
 import '@fontsource-variable/jost/wght.css';
 import serif500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
 import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 import '../styles/global.css';
-import { BASE_URL, CONTACT, LANGS, path, isoDuration, type Content } from '../data/site';
+import type { Clip, Lang, Published } from '../content/types';
+import { BASE_URL, UI, home, isoDuration } from '../site/ui';
 
-interface Props { c?: Content; title?: string; noindex?: boolean }
-const { c, title, noindex = false } = Astro.props;
-const lang = c?.lang ?? 'pl';
+interface Props { site?: Published; lang?: Lang; page?: string; title?: string; noindex?: boolean }
+const { site, lang = 'pl', page, title, noindex = false } = Astro.props;
+const d = site?.data;
+const tx = (l: { pl: string; en: string }) => (lang === 'en' ? l.en.trim() || l.pl : l.pl);
+const pg = page ? d?.pages.find((p) => p.uid === page) : undefined;
+const path = (l: Lang) => home(l) + (pg ? pg.slug + '/' : '');
 const canonical = BASE_URL + path(lang);
 const ogImage = BASE_URL + (lang === 'pl' ? '/og.jpg' : '/og-en.jpg');
+const pageTitle = title ?? (d ? (pg ? `${tx(pg.title)} — Eryk Ploplis` : tx(d.seo.title)) : 'Eryk Ploplis');
+const desc = d ? (pg ? tx(pg.desc) || tx(pg.lead) || tx(d.seo.desc) : tx(d.seo.desc)) : '';
 
 let jsonLd: object | null = null;
-if (c) {
+if (d && site) {
+  const c = d.contact, pl = lang === 'pl';
+  const on = d.sections.filter((s) => s.on);
+  const awards = on.flatMap((s) => (s.type === 'awards' ? s.rows : []));
+  const stages = on.flatMap((s) => (s.type === 'stages' ? s.rows : []));
+  const clips: Clip[] = (pg ? pg.blocks.filter((s) => s.on).flatMap((s) => s.clips)
+    : on.flatMap((s) => (s.type === 'recordings' ? s.items : s.type === 'media' ? [s.clip] : s.type === 'custom' ? s.clips : [])))
+    .filter((v) => (v.kind === 'yt' ? v.yt : site.assets[v.file]));
   const person = {
-    '@type': 'Person',
-    '@id': BASE_URL + '/#eryk',
-    name: 'Eryk Ploplis',
-    jobTitle: c.t.role,
-    description: `${c.t.leadRole}. ${c.t.lead}`,
-    url: canonical,
+    '@type': 'Person', '@id': BASE_URL + '/#eryk', name: 'Eryk Ploplis', alternateName: d.alias || undefined,
+    jobTitle: tx(d.hero.role), description: `${tx(d.hero.role)}. ${tx(d.hero.lead)}`, url: BASE_URL + home(lang),
     image: BASE_URL + '/eryk-ploplis.jpg',
-    homeLocation: { '@type': 'Place', name: lang === 'pl' ? 'Warszawa' : 'Warsaw' },
-    alumniOf: { '@type': 'CollegeOrUniversity', name: lang === 'pl' ? 'Uniwersytet Muzyczny Fryderyka Chopina' : 'Fryderyk Chopin University of Music' },
-    award: c.awards.map((a) => `${a.prize} — ${a.event}${a.place ? ', ' + a.place : ''}`),
-    knowsAbout: lang === 'pl' ? ['fortepian', 'muzyka klasyczna', 'muzyka elektroniczna', 'kompozycja'] : ['piano', 'classical music', 'electronic music', 'composition'],
-    performerIn: c.stages.map((s) => ({ '@type': 'Place', name: `${s.name}, ${s.city}` })),
-    email: 'mailto:' + CONTACT.email,
-    telephone: CONTACT.phone.replace(/\s/g, ''),
-    sameAs: [CONTACT.youtube, CONTACT.spotify, CONTACT.tidal, CONTACT.instagram, CONTACT.facebook].filter(Boolean),
+    homeLocation: { '@type': 'Place', name: pl ? 'Warszawa' : 'Warsaw' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: pl ? 'Uniwersytet Muzyczny Fryderyka Chopina' : 'Fryderyk Chopin University of Music' },
+    award: awards.map((a) => [tx(a.prize) + ' — ' + tx(a.event), tx(a.place)].filter(Boolean).join(', ')),
+    knowsAbout: pl ? ['fortepian', 'muzyka klasyczna', 'muzyka elektroniczna', 'kompozycja'] : ['piano', 'classical music', 'electronic music', 'composition'],
+    performerIn: stages.map((s) => ({ '@type': 'Place', name: `${tx(s.name)}, ${tx(s.city)}` })),
+    email: c.email ? 'mailto:' + c.email : undefined, telephone: c.phone.replace(/\s/g, '') || undefined,
+    sameAs: [c.youtube, c.spotify, c.tidal, c.instagram, c.facebook].filter(Boolean),
   };
-  const video = (v: Content['videos'][number]) => ({
-    '@type': 'VideoObject',
-    name: `${v.composer} — ${v.work} | Eryk Ploplis`,
-    description: `Eryk Ploplis, ${lang === 'pl' ? 'fortepian' : 'piano'}. ${v.composer}: ${v.work}. ${v.place}.`,
-    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`,
-    uploadDate: v.uploaded,
-    duration: isoDuration(v.duration),
-    embedUrl: `https://www.youtube.com/embed/${v.id}`,
-    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
-  });
+  const video = (v: Clip) => {
+    const poster = site.assets[v.poster.id]?.src;
+    return {
+      '@type': 'VideoObject',
+      name: `${v.composer} — ${tx(v.work)} | Eryk Ploplis`,
+      description: `Eryk Ploplis, ${pl ? 'fortepian' : 'piano'}. ${v.composer}: ${tx(v.work)}. ${tx(v.place)}`.trim(),
+      thumbnailUrl: v.kind === 'yt' ? `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg` : poster ? BASE_URL + poster : BASE_URL + '/og.jpg',
+      uploadDate: v.uploaded || site.at.slice(0, 10),
+      duration: v.duration ? isoDuration(v.duration) : undefined,
+      ...(v.kind === 'yt' ? { embedUrl: `https://www.youtube.com/embed/${v.yt}` } : { contentUrl: BASE_URL + site.assets[v.file].src }),
+    };
+  };
   jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebSite', '@id': BASE_URL + '/#site', url: BASE_URL + '/', name: 'Eryk Ploplis', inLanguage: ['pl-PL', 'en'] },
-      { '@type': 'ProfilePage', url: canonical, name: c.t.title, mainEntity: { '@id': BASE_URL + '/#eryk' }, inLanguage: lang === 'pl' ? 'pl-PL' : 'en' },
+      { '@type': pg ? 'WebPage' : 'ProfilePage', url: canonical, name: pageTitle, ...(pg ? { about: { '@id': BASE_URL + '/#eryk' } } : { mainEntity: { '@id': BASE_URL + '/#eryk' } }), inLanguage: pl ? 'pl-PL' : 'en' },
       person,
-      { '@type': 'ItemList', name: lang === 'pl' ? 'Nagrania' : 'Recordings', itemListElement: [...c.videos, c.media].map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: video(v) })) },
+      ...(clips.length ? [{ '@type': 'ItemList', name: pl ? 'Nagrania' : 'Recordings', itemListElement: clips.map((v, i) => ({ '@type': 'ListItem', position: i + 1, item: video(v) })) }] : []),
     ],
   };
 }
-const pageTitle = title ?? c?.t.title ?? 'Eryk Ploplis';
+// „<” w treści z panelu nie może zamknąć znacznika <script>
+const ld = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -63,24 +76,24 @@ const pageTitle = title ?? c?.t.title ?? 'Eryk Ploplis';
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     {noindex && <meta name="robots" content="noindex" />}
-    {c && <meta name="description" content={c.t.description} />}
-    {c && <link rel="canonical" href={canonical} />}
-    {c && LANGS.map((l) => <link rel="alternate" hreflang={l} href={BASE_URL + path(l)} />)}
-    {c && <link rel="alternate" hreflang="x-default" href={BASE_URL + '/'} />}
+    {d && <meta name="description" content={desc} />}
+    {d && <link rel="canonical" href={canonical} />}
+    {d && (['pl', 'en'] as Lang[]).map((l) => <link rel="alternate" hreflang={l} href={BASE_URL + path(l)} />)}
+    {d && <link rel="alternate" hreflang="x-default" href={BASE_URL + path('pl')} />}
     <meta name="theme-color" content="#0a0a0a" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={jost} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serif500} as="font" type="font/woff2" crossorigin />
-    {c && (
+    {d && (
       <>
-        <meta property="og:type" content="profile" />
-        <meta property="og:locale" content={c.t.locale} />
+        <meta property="og:type" content={pg ? "website" : "profile"} />
+        <meta property="og:locale" content={UI[lang].locale} />
         <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_GB' : 'pl_PL'} />
         <meta property="og:site_name" content="Eryk Ploplis" />
-        <meta property="og:title" content={c.t.title} />
-        <meta property="og:description" content={c.t.description} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={desc} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
@@ -88,7 +101,7 @@ const pageTitle = title ?? c?.t.title ?? 'Eryk Ploplis';
         <meta property="profile:first_name" content="Eryk" />
         <meta property="profile:last_name" content="Ploplis" />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+        <script type="application/ld+json" set:html={ld} />
       </>
     )}
     <script is:inline>

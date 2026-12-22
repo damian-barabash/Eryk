@@ -1,35 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import LogoSymbol from './LogoSymbol.astro';
 import Preloader from './Preloader.astro';
-import Header from './Header.astro';
-import Hero from './sections/Hero.astro';
-import Recordings from './sections/Recordings.astro';
-import Works from './sections/Works.astro';
-import Stages from './sections/Stages.astro';
-import Media from './sections/Media.astro';
-import Awards from './sections/Awards.astro';
-import About from './sections/About.astro';
-import Contact from './sections/Contact.astro';
-import { content, type Lang } from '../data/site';
-interface Props { lang: Lang }
-const c = content(Astro.props.lang);
+import Site from '../site/Site';
+import { UI } from '../site/ui';
+import raw from '../content/site.json';
+import type { Lang, Published } from '../content/types';
+interface Props { lang: Lang; page?: string }
+const { lang, page } = Astro.props;
+const site = raw as unknown as Published;
 ---
-<Base c={c}>
-  <LogoSymbol />
-  <Preloader sub={c.t.pre} />
-  <a class="skip lbl" href="#koncerty">{c.t.skip}</a>
-  <Header c={c} />
-  <main>
-    <Hero c={c} />
-    <Recordings c={c} />
-    <Works c={c} />
-    <Stages c={c} />
-    <Media c={c} />
-    <Awards c={c} />
-    <About c={c} />
-  </main>
-  <Contact c={c} />
+<Base site={site} lang={lang} page={page}>
+  {page
+    ? <script is:inline>document.documentElement.classList.add('is-ready', 'no-intro');</script>
+    : <Preloader sub={UI[lang].pre} />}
+  <a class="skip lbl" href="#main">{UI[lang].skip}</a>
+  <Site data={site.data} assets={site.assets} lang={lang} page={page} />
   <script>
     import '../scripts/site';
   </script>

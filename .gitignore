@@ -2,3 +2,12 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+.secrets
+.env.local
+.qc/
+.cache/
+public/m/
+assets-src/
+src/content/site.json
+supabase/.temp/

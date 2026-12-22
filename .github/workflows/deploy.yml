@@ -1,5 +1,6 @@
 name: Deploy to GitHub Pages
 
+# Uruchamia się po pushu, po „Opublikuj” w panelu (workflow_dispatch) albo z sync.yml.
 on:
   push:
     branches: [main]
@@ -23,8 +24,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # zdjęcia i filmy z panelu pobieramy z Supabase tylko raz (limit transferu na darmowym planie)
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cache/media
+            public/m
+          key: media-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: media-
       - run: npm ci
       - run: npm run build
+      # darmowy plan Supabase nie robi kopii: treść każdej publikacji zostaje tu na 90 dni
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tresc-strony
+          path: src/content/site.json
+          retention-days: 90
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

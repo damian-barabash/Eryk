@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eryk.barabashflow.pl/sitemap-index.xml
+Sitemap: https://erykploplis.com/sitemap-index.xml

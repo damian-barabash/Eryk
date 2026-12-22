@@ -15,6 +15,7 @@ export function gallery(reduce: boolean) {
     img.height = Number(b.dataset.h);
     img.src = b.dataset.full!;
     img.alt = b.dataset.alt!;
+    img.style.filter = b.dataset.bw ? 'grayscale(1)' : '';
     box.showModal();
   });
   box.addEventListener('click', () => box.close());
@@ -22,7 +23,7 @@ export function gallery(reduce: boolean) {
 
   /* przesuwanie */
   if (reduce) return;
-  const SPEED = 34; /* px/s */
+  const SPEED = Number(strip.dataset.gallery) || 60; /* px/s — ustawiane w panelu */
   const set = strip.querySelector<HTMLElement>('.gal__set')!;
   const btn = root.querySelector<HTMLButtonElement>('.gal__toggle')!;
   let stopped = false, hover = false, focus = false, seen = false, holdUntil = 0;

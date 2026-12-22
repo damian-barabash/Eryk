@@ -1,5 +1,6 @@
 import { sound } from './sound';
 import { gallery } from './gallery';
+import { players } from './players';
 // Lekki ruch strony: odsłanianie przy przewijaniu, paralaksa, nagłówek, menu mobilne.
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -83,7 +84,7 @@ function menu() {
     root.classList.toggle('menu-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
   };
-  btn.addEventListener('click', () => set(panel.hidden));
+  btn.addEventListener('click', () => set(Boolean(panel.hidden)));
   panel.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
 }
@@ -92,4 +93,5 @@ header();
 menu();
 sound();
 gallery(reduce);
+players();
 whenReady(() => setTimeout(() => { reveal(); parallax(); }, root.classList.contains('no-intro') ? 0 : 450));

@@ -7,8 +7,9 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "content": "node tools/fetch-content.mjs",
+    "dev": "npm run content && astro dev",
+    "build": "npm run content && astro build",
     "preview": "astro preview",
     "logo": "node scripts/logo.mjs"
   },
@@ -17,7 +18,11 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/jost": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.3.1",
+    "@mediabunny/aac-encoder": "^1.66.8",
+    "@supabase/supabase-js": "^2.121.0",
     "astro": "7.4.1",
+    "heic-to": "^1.6.7",
+    "mediabunny": "^1.66.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -30,6 +35,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "opentype.js": "^2.0.2",
+    "sharp": "^0.35.6",
     "simple-icons": "16.41.0",
     "typescript": "^7.1.2"
   }

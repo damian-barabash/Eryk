@@ -1,0 +1,7 @@
+---
+import Page from '../components/Page.astro';
+import raw from '../content/site.json';
+import type { Published } from '../content/types';
+export const getStaticPaths = () => (raw as unknown as Published).data.pages.filter((p) => p.on).map((p) => ({ params: { slug: p.slug }, props: { uid: p.uid } }));
+---
+<Page lang="pl" page={Astro.props.uid} />
