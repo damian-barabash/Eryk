@@ -208,8 +208,6 @@ function Awards({ s, p, n }: P<AwardSection>) {
     <section className="awd section" id={s.uid} aria-labelledby={`${s.uid}-title`} {...e(p)}>
       <Kick s={s} p={p} n={n} />
       <div className="awd__in">
-        {['tl', 'tr', 'bl', 'br'].map((k) => <span key={k} className={`awd__cm awd__cm--${k}`} aria-hidden="true" />)}
-        <span className="awd__staff" aria-hidden="true" data-in="line"><i /><i /><i /><i /><i /></span>
         <header className="awd__head">
           <Head s={s} p={p} n={n} />
           {(assets[s.photo.id] || edit) && <figure className="awd__pic" data-in="img" {...e(`${p}.photo`)}><Img pic={s.photo} sizes="(min-width: 900px) 24vw, 60vw" /></figure>}
@@ -219,7 +217,7 @@ function Awards({ s, p, n }: P<AwardSection>) {
             <li className="row row--award" key={a.uid} data-in="">
               <span className="row__n lbl">{pad(i + 1)}</span>
               <span className="row__main" {...e(`${p}.rows.${i}.prize`)}>{tx(a.prize)}</span>
-              <span className="row__desc"><span {...e(`${p}.rows.${i}.event`)}>{tx(a.event)}</span>{tx(a.place) && <span className="lbl">{' · '}<span {...e(`${p}.rows.${i}.place`)}>{tx(a.place)}</span></span>}</span>
+              <span className="row__desc"><span {...e(`${p}.rows.${i}.event`)}>{tx(a.event)}</span>{tx(a.place) && <span className="lbl">{' ·\u00a0'}<span {...e(`${p}.rows.${i}.place`)}>{tx(a.place)}</span></span>}</span>
             </li>
           ))}
         </ol>
@@ -335,7 +333,6 @@ export function Contact({ n }: { n: number }) {
   const soc = SOC.filter(([k]) => c[k]);
   return (
     <section className="ctc" id="kontakt" aria-labelledby="ctc-title" {...e('contact')}>
-      <p className="giant" aria-hidden="true">{hero.last.toUpperCase()}</p>
       <div className="ctc__in">
         <div className="ctc__seal" data-in="">
           <svg className="ctc__ring" viewBox="0 0 200 200" aria-hidden="true">
@@ -362,6 +359,7 @@ export function Contact({ n }: { n: number }) {
           </ul>
         )}
       </div>
+      <p className="giant" aria-hidden="true">{hero.last.toUpperCase()}</p>
       <footer className="foot lbl"><span>{`© ${new Date().getFullYear()} Eryk Ploplis`}</span><a href="#top">{ui.toTop}</a></footer>
     </section>
   );
