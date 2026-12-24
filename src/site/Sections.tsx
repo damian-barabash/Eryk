@@ -333,6 +333,8 @@ export function Contact({ n }: { n: number }) {
   const soc = SOC.filter(([k]) => c[k]);
   return (
     <section className="ctc" id="kontakt" aria-labelledby="ctc-title" {...e('contact')}>
+      <p className="side-label lbl" aria-hidden="true">{`${pad(n)} — ${tx(c.kick)}`}</p>
+      <p className="kicker lbl ctc__kick" data-in="">{`${pad(n)} — `}<span {...e('contact.kick')}>{tx(c.kick)}</span></p>
       <div className="ctc__in">
         <div className="ctc__seal" data-in="">
           <svg className="ctc__ring" viewBox="0 0 200 200" aria-hidden="true">
@@ -341,7 +343,6 @@ export function Contact({ n }: { n: number }) {
           </svg>
           <Logo cls="ctc__logo" />
         </div>
-        <p className="kicker lbl" data-in="">{`${pad(n)} — `}<span {...e('contact.kick')}>{tx(c.kick)}</span></p>
         <h2 className="display ctc__title" id="ctc-title" data-in="">
           {raw(c.small) && <span className="ctc__small" {...e('contact.small')}>{tx(c.small)}</span>}{' '}
           <span className="ctc__big" {...e('contact.h')}>{tx(c.h)}</span>

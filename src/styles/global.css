@@ -500,17 +500,19 @@ html.js [data-in='line'].in { transform: none; }
 /* ---------- kontakt + stopka: wszystko w jednym ekranie ---------- */
 .ctc {
   position: relative; isolation: isolate; overflow: hidden; text-align: center;
-  min-height: 100svh; margin-top: clamp(96px, 11vw, 160px); padding: clamp(20px, 5svh, 56px) var(--gut) 0;
+  min-height: 100svh; margin-top: clamp(96px, 11vw, 160px); --ctc-top: clamp(72px, 9.5svh, 104px); padding: var(--ctc-top) var(--gut) 0;
   display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; justify-items: center;
   scroll-margin-top: -72px; /* kotwica: sekcja od samej góry ekranu */
 }
-.ctc__in { align-self: center; display: grid; justify-items: center; width: 100%; padding: 12px 0 20px; }
-.ctc__seal { position: relative; width: clamp(104px, 17svh, 168px); aspect-ratio: 1; display: grid; place-items: center; margin-bottom: clamp(12px, 2.6svh, 26px); }
+.ctc__in { align-self: center; display: grid; justify-items: center; width: 100%; padding: 12px 0 12px; }
+.ctc__seal { position: relative; width: clamp(132px, 23.5svh, 250px); aspect-ratio: 1; display: grid; place-items: center; margin-bottom: clamp(12px, 2.6svh, 26px); }
 .ctc__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: turn 60s linear infinite; }
 .ctc__ring text { font: 500 9.4px var(--sans); fill: var(--ink-2); }
 .ctc__logo { width: 66%; }
 @keyframes turn { to { transform: rotate(360deg); } }
-.ctc .kicker { margin-bottom: clamp(8px, 1.6svh, 16px); }
+/* numer i nazwa działu: lewy górny róg, jak w pozostałych działach */
+.ctc__kick { position: absolute; top: var(--ctc-top); left: max(var(--gut), calc((100% - var(--max)) / 2 + var(--gut))); margin: 0; }
+.ctc .side-label { top: var(--ctc-top); left: max(22px, calc((100% - var(--max)) / 2 + 22px)); }
 .ctc__title { display: grid; gap: 0.12em; justify-items: center; font-size: clamp(1.75rem, min(4.2vw, 7svh), 3.9rem); }
 .ctc__small { font-size: clamp(1.05rem, 0.42em, 1.6rem); line-height: 1.2; font-style: italic; text-transform: none; color: var(--ink-2); white-space: nowrap; }
 .ctc__text { margin-top: clamp(10px, 2.2svh, 22px); color: var(--ink-2); font-size: clamp(1.18rem, 1.75vw, 1.6rem); line-height: 1.4; max-width: 62ch; text-wrap: balance; }
